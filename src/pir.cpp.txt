@@ -1,0 +1,27 @@
+#include <Arduino.h>
+
+const int PIR = 7;
+
+
+int PIRState = 0;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(PIR, INPUT);
+  pinMode(BUILTIN_LED, OUTPUT);
+
+  // set initial state, LED off
+  digitalWrite(BUILTIN_LED, HIGH);
+}
+
+void loop() {
+
+  PIRState = digitalRead(PIR);
+
+
+  if (PIRState == HIGH) {
+   Serial.println("Object Detected!");  
+  } else {
+    Serial.println("No Object");  
+  }
+}
